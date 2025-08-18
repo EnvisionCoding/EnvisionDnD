@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+	<!-- existing styles remain; edit MainTheme -->
+	<style name="MainTheme" parent="MainTheme.Base">
+		<item name="colorPrimary">@color/colorPrimary</item>
+		<item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+		<item name="colorAccent">@color/colorAccent</item>
+
+		<item name="android:statusBarColor">@color/status_bar_color</item>
+		<item name="android:windowLightStatusBar">false</item>
+		<item name="android:navigationBarColor">@color/navigation_bar_color</item>
+		<item name="android:windowLightNavigationBar">false</item>
+
+	</style>
+</resources>
