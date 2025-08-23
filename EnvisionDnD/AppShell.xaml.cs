@@ -5,6 +5,10 @@
         public AppShell()
         {
             InitializeComponent();
+
+            // Future routes:
+            // Routing.RegisterRoute("character/{id}", typeof(CharacterDetailPage));
+            // Routing.RegisterRoute("create-character", typeof(CreateCharacterPage));
         }
     }
 }

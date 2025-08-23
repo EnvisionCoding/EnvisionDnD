@@ -57,6 +57,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <!--<AndroidResource Remove="platforms\android\resources\raw\characters.db" />-->
 	  <AndroidResource Remove="Platforms\Android\Resources\values\styles.xml" />
 	</ItemGroup>
 
@@ -69,13 +70,15 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <!--<Folder Include="Platforms\Android\Resources\Raw\" />-->
 	  <Folder Include="Utilities\" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="Views\SelectCharacterPage.xaml">
-	    <Generator>MSBuild:Compile</Generator>
-	  </MauiXaml>
+		<MauiAsset Update="Resources\Raw\characters.db" LogicalName="characters.db" />
+		<MauiXaml Update="Views\SelectCharacterPage.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 	</ItemGroup>
 
 </Project>

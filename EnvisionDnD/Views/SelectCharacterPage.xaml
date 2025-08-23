@@ -1,25 +1,152 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="EnvisionDnD.Views.SelectCharacterPage">
+<ContentPage
+    x:Class="EnvisionDnD.Views.SelectCharacterPage"
+    x:Name="ThisPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Select Character"
+    BackgroundColor="#0E0E16">
 
-    <ScrollView>
-        <VerticalStackLayout
-            Padding="30,0"
-            Spacing="25">
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Create" Clicked="OnCreateCharacterClicked" />
+    </ContentPage.ToolbarItems>
 
-            <Label
-                Text="Hello, World!"
-                Style="{StaticResource Headline}"
-                SemanticProperties.HeadingLevel="Level1" />
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Card">#201C30</Color>
+            <Color x:Key="ChipFill">#2B2443</Color>
+            <Color x:Key="TextDim">#C9C6D9</Color>
 
-            <Label
-                Text="Welcome to &#10;.NET Multi-platform App UI"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
-            
-        </VerticalStackLayout>
-    </ScrollView>
+            <Style TargetType="Frame" x:Key="CardFrame">
+                <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#80000000" Offset="0,4" Radius="18" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
 
+            <Style TargetType="Border" x:Key="Chip">
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="BackgroundColor" Value="{StaticResource ChipFill}" />
+                <Setter Property="Padding" Value="10,6" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="14" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="Label" x:Key="SectionHeader">
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="TextColor" Value="{StaticResource TextDim}" />
+                <Setter Property="Margin" Value="0,10,0,6" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <Label
+            Text="Choose a character"
+            Margin="16,14,16,8"
+            FontSize="18"
+            FontAttributes="Bold" />
+
+        <RefreshView
+            x:Name="RefreshView"
+            Grid.Row="1"
+            Refreshing="OnRefresh">
+
+            <CollectionView
+                x:Name="CharacterList"
+                ItemsSource="{Binding Items, Source={x:Reference ThisPage}}"
+                SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <Grid Padding="24" RowDefinitions="Auto,Auto">
+                        <Label Text="No characters found" FontAttributes="Bold" HorizontalOptions="Center" />
+                        <Label Grid.Row="1" Text="Tap Create to make your first character." HorizontalOptions="Center" Opacity="0.8" />
+                    </Grid>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource CardFrame}" Margin="16,8">
+                            <Grid>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnCharacterTapped"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                                    <!-- Title row -->
+                                    <Label
+                                        Text="{Binding Name, FallbackValue=Character Name}"
+                                        FontAttributes="Bold"
+                                        FontSize="18" />
+                                    <Label
+                                        Grid.Column="1"
+                                        Text=">"
+                                        FontSize="22"
+                                        TextColor="White"
+                                        Opacity="0.7"
+                                        VerticalOptions="Center" />
+
+                                    <!-- Campaigns first -->
+                                    <Label Grid.Row="1" Text="Campaigns" Style="{StaticResource SectionHeader}" />
+
+                                    <!-- Multiple campaign chips if available -->
+                                    <HorizontalStackLayout Grid.Row="2" Spacing="8"
+                                                           BindableLayout.ItemsSource="{Binding Campaigns}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Style="{StaticResource Chip}">
+                                                    <Label Text="{Binding .}" />
+                                                </Border>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </HorizontalStackLayout>
+
+                                    <!-- Divider -->
+                                    <Grid Grid.Row="3" HeightRequest="1" Margin="0,8,0,0">
+                                        <Grid.Background>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#00FFFFFF" Offset="0.0" />
+                                                <GradientStop Color="#26FFFFFF" Offset="0.5" />
+                                                <GradientStop Color="#00FFFFFF" Offset="1.0" />
+                                            </LinearGradientBrush>
+                                        </Grid.Background>
+                                    </Grid>
+
+                                    <!-- Race / Class -->
+                                    <Grid Grid.Row="4" RowDefinitions="Auto,Auto" Margin="0,8,0,0">
+                                        <Label Text="Race / Class" Style="{StaticResource SectionHeader}" />
+                                        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+                                            <Border Style="{StaticResource Chip}">
+                                                <Label Text="{Binding Race, FallbackValue=Race}" />
+                                            </Border>
+                                            <Border Style="{StaticResource Chip}">
+                                                <Label Text="{Binding ClassName, FallbackValue=Class}" />
+                                            </Border>
+                                            <Border Style="{StaticResource Chip}" IsVisible="{Binding HasMultiClass}">
+                                                <Label Text="{Binding MultiClassDisplay}" />
+                                            </Border>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
 </ContentPage>

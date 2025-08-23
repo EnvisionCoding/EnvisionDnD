@@ -8,8 +8,8 @@
     Title="EnvisionDnD">
 
     <ShellContent
-        Title="Select Character"
+        Title="Characters"
         ContentTemplate="{DataTemplate views:SelectCharacterPage}"
         Route="SelectCharacterPage" />
-
+    
 </Shell>

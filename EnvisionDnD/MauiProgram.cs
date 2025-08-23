@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using EnvisionDnD.Services;
+using EnvisionDnD.Views;
 
 namespace EnvisionDnD
 {
@@ -15,9 +16,12 @@ namespace EnvisionDnD
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-#if DEBUG
-    		builder.Logging.AddDebug();
-#endif
+            // Services
+            builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddSingleton<CharacterService>();
+
+            // Pages
+            builder.Services.AddTransient<SelectCharacterPage>();
 
             return builder.Build();
         }

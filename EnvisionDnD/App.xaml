@@ -1,14 +1,41 @@
-﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+﻿<?xml version="1.0" encoding="utf-8" ?>
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:local="clr-namespace:EnvisionDnD"
              x:Class="EnvisionDnD.App">
     <Application.Resources>
         <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
-                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
-            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Tag colors -->
+            <Color x:Key="TagCampaignBg">#E6F3FF</Color>
+            <Color x:Key="TagRaceBg">#EAF7EA</Color>
+            <Color x:Key="TagClassBg">#FFF1E6</Color>
+            <Color x:Key="TagTextColor">#1E293B</Color>
+
+            <!-- Shared chip style -->
+            <Style x:Key="TagChipStyle" TargetType="Border">
+                <Setter Property="Padding" Value="10,5" />
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="VerticalOptions" Value="Center" />
+                <Setter Property="HorizontalOptions" Value="Start" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="14" />
+                    </Setter.Value>
+                </Setter>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#20000000" Offset="0,1" Radius="4" Opacity="0.4"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Label style inside chips -->
+            <Style x:Key="TagLabelStyle" TargetType="Label">
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="TextColor" Value="{DynamicResource TagTextColor}" />
+                <Setter Property="LineBreakMode" Value="TailTruncation" />
+            </Style>
+
         </ResourceDictionary>
     </Application.Resources>
 </Application>
