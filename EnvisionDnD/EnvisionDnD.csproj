@@ -76,6 +76,9 @@
 
 	<ItemGroup>
 		<MauiAsset Update="Resources\Raw\characters.db" LogicalName="characters.db" />
+		<MauiXaml Update="Views\SelectCampaignPage.xaml">
+		  <Generator>MSBuild:Compile</Generator>
+		</MauiXaml>
 		<MauiXaml Update="Views\SelectCharacterPage.xaml">
 			<Generator>MSBuild:Compile</Generator>
 		</MauiXaml>

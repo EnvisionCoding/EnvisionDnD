@@ -11,5 +11,11 @@
         Title="Characters"
         ContentTemplate="{DataTemplate views:SelectCharacterPage}"
         Route="SelectCharacterPage" />
-    
+
+    <ShellContent 
+        Title="Campaigns"
+        ContentTemplate="{DataTemplate views:SelectCampaignPage}" 
+        Route="campaigns" 
+        />
+
 </Shell>

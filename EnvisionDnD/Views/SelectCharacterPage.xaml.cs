@@ -57,7 +57,7 @@ namespace EnvisionDnD.Views
             if (e.Parameter is CharacterListItem item)
             {
                 // Navigate to your campaign picker for this character.
-                await Shell.Current.GoToAsync($"campaigns?characterId={item.Id}");
+                await Shell.Current.GoToAsync("///campaigns?characterId=" + item.Id);
             }
         }
 

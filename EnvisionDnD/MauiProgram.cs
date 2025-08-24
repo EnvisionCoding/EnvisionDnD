@@ -19,9 +19,11 @@ namespace EnvisionDnD
             // Services
             builder.Services.AddSingleton<DatabaseService>();
             builder.Services.AddSingleton<CharacterService>();
+            builder.Services.AddSingleton<CampaignService>();
 
             // Pages
             builder.Services.AddTransient<SelectCharacterPage>();
+            builder.Services.AddTransient<SelectCampaignPage>();
 
             return builder.Build();
         }

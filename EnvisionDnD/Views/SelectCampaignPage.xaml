@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="EnvisionDnD.Views.SelectCampaignPage"
+    x:Name="ThisPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Select Campaign"
+    BackgroundColor="#0E0E16">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Create" Clicked="OnCreateCampaignClicked" />
+    </ContentPage.ToolbarItems>
+
+    <!-- Reuse the same look as SelectCharacter -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Card">#201C30</Color>
+            <Color x:Key="ChipFill">#2B2443</Color>
+            <Color x:Key="TextDim">#C9C6D9</Color>
+
+            <Style TargetType="Frame" x:Key="CardFrame">
+                <Setter Property="BackgroundColor" Value="{StaticResource Card}" />
+                <Setter Property="CornerRadius" Value="20" />
+                <Setter Property="Padding" Value="16" />
+                <Setter Property="HasShadow" Value="True" />
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#80000000" Offset="0,4" Radius="18"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="Border" x:Key="Chip">
+                <Setter Property="StrokeThickness" Value="0" />
+                <Setter Property="BackgroundColor" Value="{StaticResource ChipFill}" />
+                <Setter Property="Padding" Value="8,4" />
+                <Setter Property="StrokeShape">
+                    <Setter.Value>
+                        <RoundRectangle CornerRadius="10" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style TargetType="Label" x:Key="Dim">
+                <Setter Property="TextColor" Value="{StaticResource TextDim}" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+        <Label
+            Text="Choose a campaign"
+            Margin="16,14,16,8"
+            FontSize="18"
+            FontAttributes="Bold" />
+
+        <RefreshView
+            x:Name="RefreshView"
+            Grid.Row="1"
+            Refreshing="OnRefresh">
+
+            <CollectionView
+                x:Name="CampaignList"
+                ItemsSource="{Binding Items, Source={x:Reference ThisPage}}"
+                SelectionMode="None">
+
+                <!-- Empty state replaces the selection list -->
+                <CollectionView.EmptyView>
+                    <Frame Style="{StaticResource CardFrame}" Margin="16,8">
+                        <VerticalStackLayout Spacing="10">
+                            <Label Text="No campaigns found for this character." />
+                            <Button
+                                Text="Create Campaign"
+                                Clicked="OnCreateCampaignClicked"
+                                CornerRadius="14"
+                                Padding="14,10"
+                                BackgroundColor="#342051"
+                                TextColor="White" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Style="{StaticResource CardFrame}" Margin="16,8">
+                            <Grid>
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Tapped="OnCampaignTapped"
+                                        CommandParameter="{Binding .}" />
+                                </Grid.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                    <!-- Row 0: Name + Lv chip + chevron -->
+                                    <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto">
+                                        <Label
+                                            Text="{Binding Name}"
+                                            FontAttributes="Bold"
+                                            FontSize="18" />
+                                        <Border Grid.Column="1" Style="{StaticResource Chip}" Margin="8,0,8,0">
+                                            <Label Text="{Binding Level, StringFormat='Lv {0}'}" />
+                                        </Border>
+                                        <Label Grid.Column="2"
+                                            Text="&gt;"
+                                            FontSize="22"
+                                            TextColor="White"
+                                            Opacity="0.7"
+                                            VerticalOptions="Center" />
+                                    </Grid>
+
+                                    <!-- Row 1: Last played -->
+                                    <HorizontalStackLayout Grid.Row="1" Spacing="6">
+                                        <Label Style="{StaticResource Dim}" Text="Last played:" />
+                                        <Label Text="{Binding LastPlayedLabel}" />
+                                    </HorizontalStackLayout>
+                                </Grid>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>
